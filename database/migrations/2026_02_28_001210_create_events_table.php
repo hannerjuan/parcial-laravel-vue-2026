@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('event_location_name')->nullable();
             $table->string('event_meetup_url')->nullable();
             $table->boolean('event_is_virtual');
+            $table->unsignedBigInteger('fk_venue_event')->nullable();
             $table->timestamps();
         });
     }

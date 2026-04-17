@@ -31,7 +31,9 @@ class EventController extends Controller
      */
     public function show(Event $event)
     {
-        return response()->json(['event' => $event->load('venue')]);
+        return response()->json([
+            'event' => $event->load(['venue', 'categoria'])
+        ], 200);
     }
 
     /**
@@ -51,4 +53,6 @@ class EventController extends Controller
         $event->delete();
         return response()->json(['mensaje' => 'Registro eliminado con éxito'], Response::HTTP_ACCEPTED);
     }
+
+    
 }

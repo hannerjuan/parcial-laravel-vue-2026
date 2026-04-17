@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Venue extends Model
 {
     use HasFactory;
+
+ 
     protected $primaryKey = 'id_venue';
 
     protected $fillable = [
@@ -15,9 +17,4 @@ class Venue extends Model
         'venue_address',
         'venue_max_capacity'
     ];
-
-    public function events()
-    {
-        return $this->hasMany(Event::class, 'fk_venue_event', 'id_venue');
-    }
 }

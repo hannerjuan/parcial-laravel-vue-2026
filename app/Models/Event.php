@@ -19,11 +19,18 @@ class Event extends Model
         "event_location_name",
         "event_meetup_url",
         "event_is_virtual",
+        'categoria_id',
+        'codigo_barras',
         'fk_venue_event'
     ];
 
-    function venue()
+    public function venue()
     {
         return $this->belongsTo(Venue::class, 'fk_venue_event', 'id_venue');
+    }
+
+    public function categoria()
+    {
+        return $this->belongsTo(Categoria::class, 'categoria_id', 'id');
     }
 }

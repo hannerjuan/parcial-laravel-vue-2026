@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreVenueRequest;
 use App\Http\Requests\UpdateVenueRequest;
 use App\Models\Venue;
+use Inertia\Inertia;
 
 class VenueController extends Controller
 {
@@ -12,10 +13,11 @@ class VenueController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    {
-        $venues = Venue::all();
-        return response()->json($venues);
-    }
+{
+    return Inertia::render('Venues/Index', [
+        'venues' => Venue::all()
+    ]);
+}
 
     /**
      * Store a newly created resource in storage.
